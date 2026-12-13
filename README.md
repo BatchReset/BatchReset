@@ -32,8 +32,9 @@ cd BatchReset
 
 ### 2. Make Scripts Executable & Run
 ```bash
-chmod +x batchreset.sh scripts/*.py
+chmod +x batchreset.sh scripts/setup_tools.py scripts/detect_device.py scripts/menu_helper.py scripts/batch_apk.py
 ./batchreset.sh
+
 ```
 
 ### Optional Backends (For Samsung, MediaTek & Qualcomm)
