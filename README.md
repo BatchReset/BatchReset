@@ -2,11 +2,6 @@
 
 **Script by oliverso17 (vibecoded with Gemini)**
 
-![License: GPL v3](https://shields.io)
-![Platform](https://shields.io)
-![Shell](https://shields.io)
-![Python](https://shields.io)
-
 A cross-platform terminal utility for Android devices. **BatchReset** wraps low-level Android tools into a colored, arrow-key–driven CLI menu for bootloader unlocking, custom recovery flashing, ZIP sideloading, optional rooting, ROM/Knox status inspection, and legacy APK installation.
 
 ---
