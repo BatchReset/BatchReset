@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!-- saved from url=(0128)file:///Users/olivergomesalmeida/Desktop/BatchReset%20%E2%80%94%20Cross-Platform%20Android%20Modding%20&%20Inspection%20CLI.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BatchReset — Cross-Platform Android Modding &amp; Inspection CLI</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-alt: #182032;
+      --border: #263147;
+      --text: #e6edf7;
+      --muted: #93a1b8;
+      --cyan: #38bdf8;
+      --magenta: #e879f9;
+      --green: #4ade80;
+      --yellow: #facc15;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #131c31 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    header { text-align: center; margin-bottom: 2.5rem; }
+    .badge {
+      display: inline-block; padding: 0.3rem 0.85rem; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan); font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--magenta); font-weight: 600; font-size: 1.05rem; margin-bottom: 1rem; }
+    .lead { max-width: 680px; margin: 0 auto 1.75rem; color: var(--muted); font-size: 1.08rem; }
+    .cta-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.4rem;
+      border-radius: 10px; font-weight: 600; font-size: 0.98rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--cyan); color: #06101d; box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .terminal-window {
+      background: #080b12; border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); margin: 2.5rem auto; max-width: 780px;
+    }
+    .terminal-bar {
+      background: #141b29; padding: 0.7rem 1rem; display: flex; align-items: center;
+      gap: 0.5rem; border-bottom: 1px solid var(--border);
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+    .terminal-title { margin-left: 0.5rem; font-size: 0.82rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .terminal-body {
+      padding: 1.25rem 1.4rem; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem; line-height: 1.55; overflow-x: auto; white-space: pre;
+    }
+    .t-cyan { color: var(--cyan); font-weight: 700; }
+    .t-magenta { color: var(--magenta); font-weight: 700; }
+    .t-yellow { color: var(--yellow); }
+    .t-green { color: var(--green); font-weight: 600; }
+    section { margin-top: 3rem; }
+    h2 { font-size: 1.55rem; margin-bottom: 1.2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.1rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 0.45rem; color: var(--cyan); }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .code-box {
+      position: relative; background: #080b12; border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.1rem 1.25rem; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem; overflow-x: auto; color: #dbeafe;
+    }
+    .copy-btn {
+      position: absolute; top: 0.75rem; right: 0.75rem; background: var(--surface-alt);
+      color: var(--text); border: 1px solid var(--border); border-radius: 7px;
+      padding: 0.35rem 0.75rem; font-size: 0.8rem; cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .disclaimer {
+      margin-top: 3rem; background: rgba(248, 113, 113, 0.08);
+      border: 1px solid rgba(248, 113, 113, 0.35); border-radius: 12px; padding: 1.25rem 1.4rem;
+    }
+    .disclaimer h3 { color: var(--red); margin-bottom: 0.45rem; font-size: 1.05rem; }
+    .disclaimer p { color: var(--muted); font-size: 0.92rem; }
+    footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">v1.0.0-beta.1 • GNU GPL v3.0 • macOS / Linux / Windows</div>
+      <h1>BatchReset</h1>
+      <div class="subtitle">Script by oliverso17 (vibecoded with Gemini)</div>
+      <p class="lead">
+        A cross-platform CLI utility for Android devices — featuring colored arrow-key navigation, automatic ROM &amp; Samsung Knox detection, bootloader unlocking, custom recovery flashing, ZIP sideloading, and optional root tools.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://github.com/oliverso17/BatchReset/releases/download/Beta-1.0/BatchReset.beta.1.0.zip" target="_blank" rel="noopener">Download Latest Release</a>
+        <a class="btn btn-secondary" href="https://github.com/oliverso17/batchreset/releases" target="_blank" rel="noopener">View Source on GitHub</a>
+      </div>
+    </header>
+
+    <div class="terminal-window" aria-label="BatchReset Terminal Preview">
+      <div class="terminal-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="terminal-title">oliverso17@MacBookPro — ./batchreset.sh</span>
+      </div>
+      <div class="terminal-body"><span class="t-cyan">*** BatchReset ***</span>
+<span class="t-magenta"> - Script by oliverso17 (vibecoded with Gemini) -</span>
+
+<span class="t-yellow">* Version: v1.0.0-beta.1</span>
+<span class="t-yellow">* Platform: macos (MacBookPro16,1 - arm64)</span>
+
+<span class="t-yellow">* Device: Samsung Galaxy S21 (o1s - exynos2100) in Normal mode</span>
+<span class="t-yellow">* ROM: Stock ROM - Samsung One UI (6.1)</span>
+<span class="t-green">* Bootloader: Unlocked</span>
+<span class="t-green">* Samsung Knox: 0x0 (Intact / Official)</span>
+<span class="t-yellow">* Partition Scheme: A/B Seamless | Rooted: No</span>
+
+<span class="t-magenta"> &gt; Main Menu</span>
+<span class="t-yellow">[Input] Select an option (Up/Down + Enter or 1-7):</span>
+<span class="t-cyan"> -&gt; Restore / Sideload ZIP </span>
+    Unlock Bootloader 
+    Flash Custom Recovery 
+    Root Device (Optional) 
+    App Management 
+    Useful Utilities 
+    Exit </div>
+    </div>
+
+    <section>
+      <h2>Core Features</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>ROM, Bootloader &amp; Knox Detection</h3>
+          <p>Detects Stock OEM ROMs (One UI, HyperOS, MIUI, OxygenOS, ColorOS) and Custom ROMs (LineageOS, crDroid, Evolution X, PixelOS, GrapheneOS), bootloader lock state, and Samsung Knox (<code>0x0</code> / <code>0x1</code>).</p>
+        </div>
+        <div class="card">
+          <h3>Multi-Protocol Hardware Support</h3>
+          <p>Works across standard <strong>ADB</strong>, <strong>Fastboot</strong>, <strong>FastbootD</strong>, <strong>Samsung Download Mode</strong> (Heimdall), <strong>MediaTek BROM/Preloader</strong> (<code>mtkclient</code>), and <strong>Qualcomm EDL (9008)</strong>.</p>
+        </div>
+        <div class="card">
+          <h3>Universal Bootloader &amp; Recovery</h3>
+          <p>Supports modern <code>flashing unlock</code>, legacy <code>oem unlock</code>, OEM unlock keys, MediaTek BROM unlock, and A-only or A/B custom recovery flashing.</p>
+        </div>
+        <div class="card">
+          <h3>ZIP Sideloading &amp; Optional Root</h3>
+          <p>Guided <code>adb sideload</code> workflow for custom ROMs and GApps, plus optional Magisk, KernelSU, and SuperSU ZIP sideloading or patched <code>boot</code>/<code>init_boot</code> flashing.</p>
+        </div>
+        <div class="card">
+          <h3>Legacy APK &amp; Diagnostics</h3>
+          <p>Install older APKs on modern Android builds (<code>--bypass-low-target-sdk-block</code>), batch-install APK folders, dump <code>logcat</code>/<code>dmesg</code>, and reboot to any mode.</p>
+        </div>
+        <div class="card">
+          <h3>Automatic Platform Tools Setup</h3>
+          <p>Automatically downloads Google's official <code>adb</code> and <code>fastboot</code> binaries on macOS, Linux, or Windows if they are not already in your <code>PATH</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Quick Start</h2>
+      <div class="code-box">
+        <button class="copy-btn" onclick="copyInstall()">Copy</button>
+        <pre id="install-cmd">git clone https://github.com
+cd BatchReset
+chmod +x batchreset.sh scripts/setup_tools.py scripts/detect_device.py scripts/menu_helper.py scripts/batch_apk.py
+./batchreset.sh</pre>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <h3>Disclaimer of Warranty &amp; Liability (GNU GPL v3)</h3>
+      <p>
+Use code with caution.
+USE THIS SOFTWARE AT YOUR OWN RISK. Unlocking bootloaders, flashing custom recoveries, sideloading ROMs, rooting, or using low-level flashing modes carries inherent risks including permanent device bricking, complete data loss, voided warranties, or a permanently tripped Samsung Knox warranty bit (0x1). Under Sections 15 and 16 of the GNU General Public License v3, BatchReset is provided "AS IS" without warranty of any kind, and the author (oliverso17) shall not be held liable for any damages arising from its use.
+
+BatchReset by oliverso17 (vibecoded with Gemini) • Licensed under GNU GPL v3.0
+
+function copyInstall() {
+const text = document.getElementById("install-cmd").innerText;
+navigator.clipboard.writeText(text).then(() =&gt; {
+const btn = document.querySelector(".copy-btn");
+btn.innerText = "Copied!";
+setTimeout(() =&gt; { btn.innerText = "Copy"; }, 1800);
+});
+}
+
+
+
+</p></div></div></body></html>
