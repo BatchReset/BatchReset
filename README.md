@@ -24,23 +24,16 @@ A cross-platform terminal utility for Android devices. **BatchReset** wraps low-
 
 ## Quick Start
 
-### 1. Clone the Repository
+### 1. Clone the Repository and run BatchReset
 ```bash
-git clone https://github.com
-cd BatchReset
-```
+curl -s "https://api.github.com/repos/BatchReset/BatchReset/releases" | grep "browser_download_url.*\.zip" | head -n 1 | cut -d '"' -f 4 | xargs curl -L -o BatchReset.zip && unzip -o BatchReset.zip -d BatchReset && cd BatchReset && chmod +x batchreset.sh && ./batchreset.sh
 
-### 2. Make Scripts Executable & Run
-```bash
-chmod +x batchreset.sh scripts/setup_tools.py scripts/detect_device.py scripts/menu_helper.py scripts/batch_apk.py
-./batchreset.sh
 
-```
 
 ### Optional Backends (For Samsung, MediaTek & Qualcomm)
 `adb` and `fastboot` are fetched automatically on first launch. For vendor-specific low-level modes, install:
 - **MediaTek (`mtkclient`):** `pip install mtkclient`
-- **Qualcomm (`edl`):** `pip install git+https://github.com`
+- **Qualcomm (`edl`):** `pip install git+https://github.com/batchreset/batchreset`
 - **Samsung (`heimdall`):** `brew install heimdall` (macOS) or `sudo apt install heimdall-flash` (Linux)
 
 ---
