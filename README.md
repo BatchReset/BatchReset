@@ -28,7 +28,7 @@ A cross-platform terminal utility for Android devices. **BatchReset** wraps low-
 ```bash
 curl -s "https://api.github.com/repos/BatchReset/BatchReset/releases" | grep "browser_download_url.*\.zip" | head -n 1 | cut -d '"' -f 4 | xargs curl -L -o BatchReset.zip && unzip -o BatchReset.zip -d BatchReset && cd BatchReset && chmod +x batchreset.sh && ./batchreset.sh
 
-
+```
 
 ### Optional Backends (For Samsung, MediaTek & Qualcomm)
 `adb` and `fastboot` are fetched automatically on first launch. For vendor-specific low-level modes, install:
